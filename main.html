@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ru">
-<link rel="stylesheet" href="style.css">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,284 +9,525 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f0f2f5;
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
             color: #333;
-            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 100%;
-            margin: 0 auto;
-            padding: 20px;
+        .app-container {
+            width: 100vw;
+            min-height: 100vh;
+            background: white;
+            display: flex;
+            flex-direction: column;
         }
 
         header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background-color: #2c3e50;
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
             color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 15px 30px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
         }
 
         h1 {
             font-size: 2.2rem;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
 
         .subtitle {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             opacity: 0.9;
         }
 
-        .diagram-container {
-            width: 100%;
-            background: white;
-            border-radius: 8px;
+        .main-content {
+            display: flex;
+            flex: 1;
             padding: 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 30px;
+            gap: 20px;
+            height: calc(100vh - 160px);
+        }
+
+        .diagram-container {
+            flex: 3;
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
         }
 
         .diagram {
             width: 100%;
-            height: 600px;
-            background-color: #e9ecef;
-            border-radius: 4px;
+            height: 100%;
+            background: #e6edf5;
+            border-radius: 6px;
             position: relative;
             overflow: hidden;
-            /* ЗАМЕНИТЕ НА ИЗОБРАЖЕНИЕ ФОНА СХЕМЫ */
-            background-image: url('Shema.jpg');
+            /* Фон ТЭЦ */
+            background-image: url('data/shema.jpg');
             background-size: cover;
             background-position: center;
         }
 
         .element {
             position: absolute;
-            width: 160px;
-            height: 50px;
-            background-color: rgba(52, 152, 219, 0.8);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
             color: white;
-            border-radius: 4px;
+            border-radius: 50%;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.7rem;
             padding: 5px;
             transition: all 0.3s ease;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 10px rgba(0, 51, 102, 0.3);
             z-index: 10;
-            border: 2px solid white;
+            border: 3px solid white;
+            overflow: hidden;
         }
 
         .element:hover {
-            background-color: rgba(41, 128, 185, 0.9);
-            transform: scale(1.05);
+            background: linear-gradient(135deg, #00264d 0%, #003366 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 51, 102, 0.4);
         }
 
         .element.active {
-            background-color: rgba(231, 76, 60, 0.9);
-            z-index: 20;
+            background: linear-gradient(135deg, #FF6600 0%, #FF8C00 100%);
+            box-shadow: 0 6px 15px rgba(255, 102, 0, 0.4);
+            border: 3px solid #ffcc00;
         }
 
         .element-icon {
-            width: 30px;
-            height: 30px;
-            margin-right: 8px;
-            /* ЗАМЕНИТЕ НА ИКОНКИ ЭЛЕМЕНТОВ */
-            background-color: white;
+            width: 25px;
+            height: 25px;
+            margin-bottom: 3px;
+            background-color: rgba(255, 255, 255, 0.3);
             border-radius: 50%;
         }
 
-        .info-panel {
-            width: 100%;
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .element-info {
-            flex: 1;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            min-height: 200px;
-        }
-
-        .element-info.active {
-            opacity: 1;
-        }
-
-        .element-title {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 8px;
-        }
-
-        .element-description {
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-        }
-
-        .nav-btn {
-            padding: 12px 25px;
-            background-color: #3498db;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-btn:hover {
-            background-color: #2980b9;
-        }
-
-        .nav-btn:disabled {
-            background-color: #bdc3c7;
-            cursor: not-allowed;
-        }
-
+        /* Электрон на схеме */
         .mascot {
             position: absolute;
-            width: 60px;
-            height: 60px;
-            /* ЗАМЕНИТЕ НА ИЗОБРАЖЕНИЕ МАСКОТА */
-            background-color: #e74c3c;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FF6600 0%, #FF8C00 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1rem;
             transition: all 0.7s ease;
             z-index: 15;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-            background-image: url('data/Logo.jpg');
-            background-size: cover;
-            background-position: center;
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.5);
+            border: 2px solid white;
+            animation: heartbeat 1.5s infinite;
         }
 
         .path {
             position: absolute;
-            background-color: rgba(52, 152, 219, 0.3);
+            background: linear-gradient(90deg, #003366 0%, #FF6600 100%);
+            opacity: 0.4;
             z-index: 5;
+            border-radius: 2px;
+        }
+
+        .info-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 400px;
+        }
+
+        .explanation-section {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            min-height: 200px;
+        }
+
+        .mascot-explainer {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #FF6600 0%, #FF8C00 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+            overflow: hidden;
+            flex-shrink: 0;
+            /* Маскот объясняющий */
+            background-image: url('data/logo.jpg');
+            background-size: cover;
+            background-position: center;
+            animation: sway 4s infinite ease-in-out;
+        }
+
+        .element-info {
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(to bottom, #f8fafc 0%, #f0f4f8 100%);
+            border-radius: 8px;
+            border-left: 4px solid #FF6600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .element-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #003366;
+            border-bottom: 2px solid #FF6600;
+            padding-bottom: 8px;
+        }
+
+        .element-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .riddles-section {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-height: 200px;
+        }
+
+        .riddles-title {
+            font-size: 1.3rem;
+            color: #003366;
+            border-bottom: 2px solid #FF6600;
+            padding-bottom: 8px;
+        }
+
+        .riddle-content {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            flex: 1;
+        }
+
+        .riddle-text {
+            flex: 2;
+            padding: 15px;
+            background: linear-gradient(to bottom, #f8fafc 0%, #f0f4f8 100%);
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        .riddle-image {
+            flex: 1;
+            min-height: 150px;
+            background: #e6edf5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5568;
+            font-style: italic;
+            /* Заглушка для смешной картинки */
+            background-image: url('data/funny_image.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #FF6600 0%, #FF8C00 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #E55A00 0%, #FF6600 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 102, 0, 0.4);
+        }
+
+        .nav-btn:disabled {
+            background: linear-gradient(135deg, #b0b0b0 0%, #c8c8c8 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
         .element-list {
-            margin-top: 20px;
-            background-color: #f8f9fa;
-            border-radius: 6px;
-            padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 10px 15px;
+            max-width: 60%;
         }
 
         .element-list h3 {
-            margin-bottom: 10px;
-            color: #2c3e50;
+            margin-bottom: 8px;
+            color: white;
+            font-size: 1.1rem;
         }
 
         .element-list ul {
             list-style-type: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            display: flex;
             gap: 10px;
+            flex-wrap: wrap;
+            max-height: 50px;
+            overflow-y: auto;
         }
 
         .element-list li {
-            padding: 8px 12px;
-            background-color: white;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.2);
             border-radius: 4px;
-            border: 1px solid #dee2e6;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-size: 0.8rem;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         .element-list li:hover {
-            background-color: #3498db;
-            color: white;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
         }
 
         .element-list li.active {
-            background-color: #e74c3c;
-            color: white;
+            background: linear-gradient(135deg, #FF6600 0%, #FF8C00 100%);
+            box-shadow: 0 3px 8px rgba(255, 102, 0, 0.3);
         }
 
-        @media (max-width: 768px) {
-            .diagram {
-                height: 400px;
+        /* Футер с командой */
+        .team-footer {
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            color: white;
+            padding: 10px 30px;
+            text-align: center;
+        }
+
+        .team-footer h3 {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Анимации */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.05); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .initial-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .initial-state h2 {
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        .initial-state p {
+            color: #4a5568;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .info-container {
+                min-width: 100%;
+                flex-direction: row;
             }
 
             .element-list ul {
-                grid-template-columns: 1fr;
+                max-height: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .info-container {
+                flex-direction: column;
+            }
+
+            .explanation-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .riddle-content {
+                flex-direction: column;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .element-list {
+                max-width: 100%;
+            }
+
+            .element-list ul {
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 1.8rem;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="app-container">
         <header>
             <h1>Принципиальная тепловая схема T9L, M9И</h1>
-            <p class="subtitle">Интерактивная схема с пояснениями элементов</p>
+            <p class="subtitle">Интерактивная схема с пояснениями элементов и загадками</p>
         </header>
 
-        <div class="diagram-container">
-            <div class="diagram" id="scheme-diagram">
-                <!-- Пути между элементами -->
-                <div class="path" id="path1"></div>
-                <div class="path" id="path2"></div>
-                <div class="path" id="path3"></div>
-                <div class="path" id="path4"></div>
-                <div class="path" id="path5"></div>
-                <!-- Элементы цепи будут добавлены через JavaScript -->
+        <div class="main-content">
+            <div class="diagram-container">
+                <div class="diagram" id="scheme-diagram">
+                    <!-- Пути между элементами -->
+                    <div class="path" id="path1"></div>
+                    <div class="path" id="path2"></div>
+                    <div class="path" id="path3"></div>
+                    <div class="path" id="path4"></div>
+                    <div class="path" id="path5"></div>
+                    <!-- Элементы цепи будут добавлены через JavaScript -->
+                </div>
             </div>
 
-            <div class="navigation">
-                <button class="nav-btn" id="prev-btn">
-                    <span>← Назад</span>
-                </button>
-                <button class="nav-btn" id="next-btn">
-                    <span>Далее →</span>
-                </button>
+            <div class="info-container">
+                <div class="explanation-section">
+                    <div class="mascot-explainer" id="mascot-explainer"></div>
+                    <div class="element-info" id="element-info">
+                        <div class="initial-state" id="initial-state">
+                            <div>
+                                <h2>Добро пожаловать!</h2>
+                                <p>Выберите элемент на схеме или используйте кнопки навигации для просмотра информации о компонентах тепловой схемы.</p>
+                            </div>
+                        </div>
+                        <h2 class="element-title" id="element-title" style="display: none;">Название элемента</h2>
+                        <p class="element-description" id="element-description" style="display: none;">Описание элемента будет отображаться здесь.</p>
+                    </div>
+                </div>
+
+                <div class="riddles-section">
+                    <h3 class="riddles-title">Загадка для элемента</h3>
+                    <div class="riddle-content">
+                        <div class="riddle-text" id="riddle-text">
+                            <!-- Текст загадки будет добавлен через JavaScript -->
+                        </div>
+                        <div class="riddle-image" id="riddle-image">
+                            <!-- Изображение для загадки -->
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="info-panel">
-            <div class="element-info" id="element-info">
-                <h2 class="element-title">Выберите элемент цепи</h2>
-                <p class="element-description">Нажмите на любой элемент на схеме или используйте кнопки навигации для просмотра информации о компонентах тепловой схемы.</p>
-            </div>
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn">
+                <span>← Назад</span>
+            </button>
 
             <div class="element-list">
                 <h3>Элементы тепловой цепи:</h3>
                 <ul id="elements-list">
                     <!-- Список элементов будет добавлен через JavaScript -->
                 </ul>
+            </div>
+
+            <button class="nav-btn" id="next-btn">
+                <span>Далее →</span>
+            </button>
+        </div>
+
+        <!-- Футер с командой -->
+        <div class="team-footer">
+            <h3>Наша команда</h3>
+            <div class="team-members">
+                <div class="team-member">Чел1</div>
+                <div class="team-member">Чел2</div>
+                <div class="team-member">Чел3</div>
             </div>
         </div>
     </div>
@@ -296,46 +536,146 @@
         document.addEventListener('DOMContentLoaded', function() {
             // Данные элементов тепловой схемы с координатами
             const elements = [
-                { id: 1, name: "Парогенератор", x: 5, y: 15, description: "ТЕКСТ1: Парогенератор (котельный агрегат) - устройство для генерации пара путем нагрева воды с помощью тепловой энергии." },
-                { id: 2, name: "Турбогенератор", x: 20, y: 15, description: "ТЕКСТ2: Турбогенератор - устройство, преобразующее кинетическую энергию пара в электрическую энергию." },
-                { id: 3, name: "Генератор", x: 35, y: 15, description: "ТЕКСТ3: Генератор - устройство, преобразующее механическую энергию вращения турбины в электрическую энергию." },
-                { id: 4, name: "Подогреватель высокого давления", x: 50, y: 15, description: "ТЕКСТ4: Подогреватель высокого давления - теплообменник для подогрева питательной воды паром высокого давления." },
-                { id: 5, name: "Подогреватель сетевой воды", x: 65, y: 15, description: "ТЕКСТ5: Подогреватель сетевой воды - устройство для нагрева воды, используемой в системе теплоснабжения." },
-                { id: 6, name: "Потестители тепла", x: 80, y: 15, description: "ТЕКСТ6: Потестители тепла - устройства для измерения и контроля тепловых потерь в системе." },
-                { id: 7, name: "Система химводоочистки", x: 5, y: 35, description: "ТЕКСТ7: Система химводоочистки - комплекс оборудования для подготовки и очистки воды от примесей." },
-                { id: 8, name: "Градирня", x: 20, y: 35, description: "ТЕКСТ8: Градирня - устройство для охлаждения воды в системах оборотного водоснабжения." },
-                { id: 9, name: "Дезоратор", x: 35, y: 35, description: "ТЕКСТ9: Дезоратор - устройство для удаления растворенных газов из питательной воды." },
-                { id: 10, name: "Паровой эжектор", x: 50, y: 35, description: "ТЕКСТ10: Паровой эжектор - устройство для создания вакуума в конденсаторе с помощью струи пара." },
-                { id: 11, name: "Конденсатор турбины", x: 65, y: 35, description: "ТЕКСТ11: Конденсатор турбины - теплообменник для конденсации отработавшего пара из турбины." },
-                { id: 12, name: "Питательный насос", x: 80, y: 35, description: "ТЕКСТ12: Питательный насос - насос для подачи питательной воды в парогенератор." },
-                { id: 13, name: "Регенеративный подогреватель низкого давления", x: 5, y: 55, description: "ТЕКСТ13: Регенеративный подогреватель низкого давления - теплообменник для подогрева конденсата паром низкого давления." },
-                { id: 14, name: "Сальниковый подогреватель", x: 20, y: 55, description: "ТЕКСТ14: Сальниковый подогреватель - устройство для подогрева сальниковых уплотнений." },
-                { id: 15, name: "Конденсатный насос", x: 35, y: 55, description: "ТЕКСТ15: Конденсатный насос - насос для перекачки конденсата из конденсатора в систему регенерации." },
-                { id: 16, name: "Циркуляционный насос", x: 50, y: 55, description: "ТЕКСТ16: Циркуляционный насос - насос для обеспечения циркуляции воды в системе охлаждения." }
+                {
+                    id: 1,
+                    name: "Парогенератор",
+                    x: 10, y: 20,
+                    description: "Парогенератор (котельный агрегат) - устройство для генерации пара путем нагрева воды с помощью тепловой энергии. Обычно работает на природном газе или мазуте.",
+                    riddle: "ЗАГАДКА ДЛЯ ПАРОГЕНЕРАТОРА: Текст загадки будет здесь"
+                },
+                {
+                    id: 2,
+                    name: "Турбогенератор",
+                    x: 30, y: 20,
+                    description: "Турбогенератор - устройство, преобразующее кинетическую энергию пара в электрическую энергию. Состоит из турбины и генератора.",
+                    riddle: "ЗАГАДКА ДЛЯ ТУРБОГЕНЕРАТОРА: Текст загадки будет здесь"
+                },
+                {
+                    id: 3,
+                    name: "Генератор",
+                    x: 50, y: 20,
+                    description: "Генератор - устройство, преобразующее механическую энергию вращения турбины в электрическую энергию. Вырабатывает трёхфазный переменный ток.",
+                    riddle: "ЗАГАДКА ДЛЯ ГЕНЕРАТОРА: Текст загадки будет здесь"
+                },
+                {
+                    id: 4,
+                    name: "Подогреватель высокого давления",
+                    x: 70, y: 20,
+                    description: "Подогреватель высокого давления - теплообменник для подогрева питательной воды паром высокого давления перед подачей в парогенератор.",
+                    riddle: "ЗАГАДКА ДЛЯ ПОДОГРЕВАТЕЛЯ ВЫСОКОГО ДАВЛЕНИЯ: Текст загадки будет здесь"
+                },
+                {
+                    id: 5,
+                    name: "Подогреватель сетевой воды",
+                    x: 10, y: 50,
+                    description: "Подогреватель сетевой воды - устройство для нагрева воды, используемой в системе теплоснабжения. Обеспечивает отопление близлежащих районов.",
+                    riddle: "ЗАГАДКА ДЛЯ ПОДОГРЕВАТЕЛЯ СЕТЕВОЙ ВОДЫ: Текст загадки будет здесь"
+                },
+                {
+                    id: 6,
+                    name: "Потестители тепла",
+                    x: 30, y: 50,
+                    description: "Потестители тепла - устройства для измерения и контроля тепловых потерь в системе. Помогают оптимизировать энергоэффективность.",
+                    riddle: "ЗАГАДКА ДЛЯ ПОТЕСТИТЕЛЕЙ ТЕПЛА: Текст загадки будет здесь"
+                },
+                {
+                    id: 7,
+                    name: "Система химводоочистки",
+                    x: 50, y: 50,
+                    description: "Система химводоочистки - комплекс оборудования для подготовки и очистки воды от примесей. Предотвращает образование накипи и коррозию.",
+                    riddle: "ЗАГАДКА ДЛЯ СИСТЕМЫ ХИМВОДООЧИСТКИ: Текст загадки будет здесь"
+                },
+                {
+                    id: 8,
+                    name: "Градирня",
+                    x: 70, y: 50,
+                    description: "Градирня - устройство для охлаждения воды в системах оборотного водоснабжения. Охлаждает воду за счет испарения и теплообмена с воздухом.",
+                    riddle: "ЗАГАДКА ДЛЯ ГРАДИРНИ: Текст загадки будет здесь"
+                },
+                {
+                    id: 9,
+                    name: "Дезоратор",
+                    x: 10, y: 80,
+                    description: "Дезоратор - устройство для удаления растворенных газов из питательной воды. Удаляет кислород и углекислый газ для предотвращения коррозии.",
+                    riddle: "ЗАГАДКА ДЛЯ ДЕЗОРАТОРА: Текст загадки будет здесь"
+                },
+                {
+                    id: 10,
+                    name: "Паровой эжектор",
+                    x: 30, y: 80,
+                    description: "Паровой эжектор - устройство для создания вакуума в конденсаторе с помощью струи пара. Обеспечивает откачку воздуха и газов из системы.",
+                    riddle: "ЗАГАДКА ДЛЯ ПАРОВОГО ЭЖЕКТОРА: Текст загадки будет здесь"
+                },
+                {
+                    id: 11,
+                    name: "Конденсатор турбины",
+                    x: 50, y: 80,
+                    description: "Конденсатор турбины - теплообменник для конденсации отработавшего пара из турбины. Преобразует пар обратно в воду для повторного использования.",
+                    riddle: "ЗАГАДКА ДЛЯ КОНДЕНСАТОРА ТУРБИНЫ: Текст загадки будет здесь"
+                },
+                {
+                    id: 12,
+                    name: "Питательный насос",
+                    x: 70, y: 80,
+                    description: "Питательный насос - насос для подачи питательной воды в парогенератор. Обеспечивает необходимое давление для преодоления сопротивления системы.",
+                    riddle: "ЗАГАДКА ДЛЯ ПИТАТЕЛЬНОГО НАСОСА: Текст загадки будет здесь"
+                },
+                {
+                    id: 13,
+                    name: "Регенеративный подогреватель низкого давления",
+                    x: 20, y: 35,
+                    description: "Регенеративный подогреватель низкого давления - теплообменник для подогрева конденсата паром низкого давления. Повышает КПД цикла.",
+                    riddle: "ЗАГАДКА ДЛЯ РЕГЕНЕРАТИВНОГО ПОДОГРЕВАТЕЛЯ: Текст загадки будет здесь"
+                },
+                {
+                    id: 14,
+                    name: "Сальниковый подогреватель",
+                    x: 40, y: 35,
+                    description: "Сальниковый подогреватель - устройство для подогрева сальниковых уплотнений. Предотвращает утечки пара через уплотнения валов.",
+                    riddle: "ЗАГАДКА ДЛЯ САЛЬНИКОВОГО ПОДОГРЕВАТЕЛЯ: Текст загадки будет здесь"
+                },
+                {
+                    id: 15,
+                    name: "Конденсатный насос",
+                    x: 60, y: 35,
+                    description: "Конденсатный насос - насос для перекачки конденсата из конденсатора в систему регенерации. Обеспечивает циркуляцию воды в системе.",
+                    riddle: "ЗАГАДКА ДЛЯ КОНДЕНСАТНОГО НАСОСА: Текст загадки будет здесь"
+                },
+                {
+                    id: 16,
+                    name: "Циркуляционный насос",
+                    x: 40, y: 65,
+                    description: "Циркуляционный насос - насос для обеспечения циркуляции воды в системе охлаждения. Поддерживает постоянный поток охлаждающей воды.",
+                    riddle: "ЗАГАДКА ДЛЯ ЦИРКУЛЯЦИОННОГО НАСОСА: Текст загадки будет здесь"
+                }
             ];
 
             // Определение путей между элементами
             const paths = [
-                { id: 'path1', from: 1, to: 2, points: [10, 15, 20, 15] },
-                { id: 'path2', from: 2, to: 3, points: [25, 15, 35, 15] },
-                { id: 'path3', from: 3, to: 4, points: [40, 15, 50, 15] },
-                { id: 'path4', from: 4, to: 5, points: [55, 15, 65, 15] },
-                { id: 'path5', from: 5, to: 6, points: [70, 15, 80, 15] },
-                { id: 'path6', from: 7, to: 8, points: [10, 35, 20, 35] },
-                { id: 'path7', from: 8, to: 9, points: [25, 35, 35, 35] },
-                { id: 'path8', from: 9, to: 10, points: [40, 35, 50, 35] },
-                { id: 'path9', from: 10, to: 11, points: [55, 35, 65, 35] },
-                { id: 'path10', from: 11, to: 12, points: [70, 35, 80, 35] },
-                { id: 'path11', from: 13, to: 14, points: [10, 55, 20, 55] },
-                { id: 'path12', from: 14, to: 15, points: [25, 55, 35, 55] },
-                { id: 'path13', from: 15, to: 16, points: [40, 55, 50, 55] }
+                { id: 'path1', from: 1, to: 2, points: [15, 20, 30, 20] },
+                { id: 'path2', from: 2, to: 3, points: [35, 20, 50, 20] },
+                { id: 'path3', from: 3, to: 4, points: [55, 20, 70, 20] },
+                { id: 'path4', from: 5, to: 6, points: [15, 50, 30, 50] },
+                { id: 'path5', from: 6, to: 7, points: [35, 50, 50, 50] },
+                { id: 'path6', from: 7, to: 8, points: [55, 50, 70, 50] },
+                { id: 'path7', from: 9, to: 10, points: [15, 80, 30, 80] },
+                { id: 'path8', from: 10, to: 11, points: [35, 80, 50, 80] },
+                { id: 'path9', from: 11, to: 12, points: [55, 80, 70, 80] },
+                { id: 'path10', from: 13, to: 14, points: [25, 35, 40, 35] },
+                { id: 'path11', from: 14, to: 15, points: [45, 35, 60, 35] }
             ];
 
             const diagram = document.getElementById('scheme-diagram');
             const elementInfo = document.getElementById('element-info');
+            const elementTitle = document.getElementById('element-title');
+            const elementDescription = document.getElementById('element-description');
             const elementsList = document.getElementById('elements-list');
             const prevBtn = document.getElementById('prev-btn');
             const nextBtn = document.getElementById('next-btn');
+            const mascotExplainer = document.getElementById('mascot-explainer');
+            const initialState = document.getElementById('initial-state');
+            const riddleText = document.getElementById('riddle-text');
+            const riddlesTitle = document.querySelector('.riddles-title');
 
             let currentElementIndex = -1;
             let mascot = null;
@@ -370,6 +710,7 @@
                 elementDiv.style.left = `${element.x}%`;
                 elementDiv.style.top = `${element.y}%`;
                 elementDiv.dataset.id = element.id;
+                elementDiv.dataset.index = index;
 
                 // Добавляем иконку элемента
                 const iconDiv = document.createElement('div');
@@ -390,13 +731,14 @@
                 // Добавляем элемент в список
                 const listItem = document.createElement('li');
                 listItem.textContent = element.name;
+                listItem.dataset.index = index;
                 listItem.addEventListener('click', () => {
                     showElementInfo(index);
                 });
                 elementsList.appendChild(listItem);
             });
 
-            // Создаем маскота
+            // Создаем маскота (электрон)
             mascot = document.createElement('div');
             mascot.className = 'mascot';
             mascot.style.display = 'none';
@@ -404,6 +746,11 @@
 
             // Функция показа информации об элементе
             function showElementInfo(index) {
+                // Скрываем начальное состояние
+                initialState.style.display = 'none';
+                elementTitle.style.display = 'block';
+                elementDescription.style.display = 'block';
+
                 // Снимаем активный класс со всех элементов
                 document.querySelectorAll('.element').forEach(el => {
                     el.classList.remove('active');
@@ -418,16 +765,12 @@
                 document.querySelectorAll('#elements-list li')[index].classList.add('active');
 
                 // Обновляем информацию
-                elementInfo.innerHTML = `
-                    <h2 class="element-title">${elements[index].name}</h2>
-                    <p class="element-description">${elements[index].description}</p>
-                `;
+                elementTitle.textContent = elements[index].name;
+                elementDescription.textContent = elements[index].description;
 
-                // Показываем информацию с анимацией
-                elementInfo.classList.remove('active');
-                setTimeout(() => {
-                    elementInfo.classList.add('active');
-                }, 10);
+                // Обновляем загадку
+                riddlesTitle.textContent = `Загадка для ${elements[index].name}`;
+                riddleText.textContent = elements[index].riddle;
 
                 // Перемещаем маскота
                 moveMascotToElement(index);
@@ -471,11 +814,6 @@
 
             // Инициализация
             updateNavigationButtons();
-
-            // Показываем первый элемент при загрузке
-            setTimeout(() => {
-                showElementInfo(0);
-            }, 500);
         });
     </script>
 </body>
