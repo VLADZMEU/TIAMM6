@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тепловая схема T9L, M9И</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Принципиальная тепловая схема T9L, M9И</h1>
+            <p class="subtitle">Интерактивная схема с пояснениями элементов</p>
+            <div class="mode-selector">
+                <button id="free-mode-btn" class="mode-btn active">Свободный режим</button>
+                <button id="race-mode-btn" class="mode-btn">Начать забег</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="diagram-container">
+                <div class="diagram" id="scheme-diagram">
+                    <!-- Пути между элементами -->
+                    <div class="path" id="path1"></div>
+                    <div class="path" id="path2"></div>
+                    <div class="path" id="path3"></div>
+                    <div class="path" id="path4"></div>
+                    <div class="path" id="path5"></div>
+                    <!-- Элементы цепи будут добавлены через JavaScript -->
+                </div>
+            </div>
+
+            <div class="info-container">
+                <div class="explanation-section">
+                    <div class="mascot-explainer" id="mascot-explainer"></div>
+                    <div class="element-info" id="element-info">
+                        <div class="initial-state" id="initial-state">
+                            <div>
+                                <h2>Добро пожаловать!</h2>
+                                <p>Выберите элемент на схеме или используйте кнопки навигации для просмотра информации о компонентах тепловой схемы.</p>
+                            </div>
+                        </div>
+                        <h2 class="element-title" id="element-title" style="display: none;">Название элемента</h2>
+                        <p class="element-description" id="element-description" style="display: none;">Описание элемента будет отображаться здесь.</p>
+                    </div>
+                </div>
+
+                <div class="quest-section" id="quest-section">
+                    <h3 class="quest-title" id="quest-title">Вопрос к элементу</h3>
+                    <div class="quest-content">
+                        <div class="question-text" id="question-text">
+                            <!-- Текст вопроса будет добавлен через JavaScript -->
+                        </div>
+                        <div class="answers-container" id="answers-container">
+                            <!-- Варианты ответов будут добавлены через JavaScript -->
+                        </div>
+                        <div class="quest-feedback" id="quest-feedback"></div>
+                    </div>
+                    <div class="race-progress" id="race-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text" id="progress-text">Прогресс: 0/16</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn">
+                <span>← Назад</span>
+            </button>
+
+            <div class="element-list">
+                <h3>Элементы тепловой цепи:</h3>
+                <ul id="elements-list"></ul>
+            </div>
+
+            <button class="nav-btn" id="next-btn">
+                <span>Далее →</span>
+            </button>
+        </div>
+
+        <div class="race-info" id="race-info">
+            <div class="timer" id="timer">00:00</div>
+            <div class="score" id="score">Правильно: 0/0</div>
+        </div>
+
+        <!-- Футер с командой -->
+        <div class="team-footer">
+            <h3>Наша команда</h3>
+            <div class="team-members">
+                <div class="team-member">Иванов А.</div>
+                <div class="team-member">Петров Б.</div>
+                <div class="team-member">Сидоров В.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
